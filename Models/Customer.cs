@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GreenBank.Models;
+
 [Table("Customer_TBL")]
 public class Customer
 {
@@ -18,4 +19,21 @@ public class Customer
     public string Birth { get; set; }
     public DateTime CatratedAt { get; set; }
     public string Password { get; set; }
+
+public Customer()
+{
+    
+}
+    public Customer(string fname, string lname, string natinalid, string fathername, string postalcode, string postaddress, string simno, string brith, string pass)
+    {
+        fName =fname;
+        lName=lname;
+        NationalId=natinalid;
+        FatherName=fathername;
+        PostalCode=postalcode;
+        PostAddress=postaddress;
+        SIMNumber =simno;
+        Birth=brith;
+        Password=pass;
+    }
 }
