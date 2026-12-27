@@ -1,8 +1,9 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GreenBank.Models;
-
+[Table("Customer_TBL")]
 public class Customer
 {
     [Key]
