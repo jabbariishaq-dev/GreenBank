@@ -1,9 +1,8 @@
 using GreenBank.DTO;
 using GreenBank.Extenstions;
+using GreenBank.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace GreenBank.Controllers
 {
@@ -35,10 +34,25 @@ namespace GreenBank.Controllers
             return Ok(accountList);
         }
         [HttpGet("GetAccountInventory")]
-        public ActionResult GetAccountInventory()
+        public ActionResult GetAccountInventory(int accountId)
         {
-            var inventory = _context.accounts.Where(x=>x.CustomerId==id).Select(x=>x.Inventory);
+            var inventory = _context.accounts.Where(x=>x.CustomerId==id && x.AccountId==accountId).Select(x=>x.Inventory);
             return Ok(new{inventory});
+        }
+        [HttpPost("CreateAccount")]
+        public async Task<IActionResult> CreateAccount([FromBody] AccountDTO accountDTO)
+        {
+            var random = new Random();
+            var defCardId= random.Next(1, 1000000000);
+            var newAccount = new Account
+            {
+                CustomerId=id,
+                Inventory=500000,
+                CardId="6037701"+defCardId
+            };
+            _context.accounts.Add(newAccount);
+            await _context.SaveChangesAsync();
+            return Ok(newAccount);
         }
     }
 }
