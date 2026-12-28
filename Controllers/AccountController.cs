@@ -34,5 +34,11 @@ namespace GreenBank.Controllers
             .ToList();
             return Ok(accountList);
         }
+        [HttpGet("GetAccountInventory")]
+        public ActionResult GetAccountInventory()
+        {
+            var inventory = _context.accounts.Where(x=>x.CustomerId==id).Select(x=>x.Inventory);
+            return Ok(new{inventory});
+        }
     }
 }
