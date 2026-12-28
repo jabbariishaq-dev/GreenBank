@@ -23,7 +23,18 @@ namespace GreenBank.Controllers
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
-            var newCustomer = new Customer(customer.fName, customer.lName, customer.NationalId, customer.FatherName, customer.PostalCode, customer.PostAddress, customer.SIMNumber, customer.Birth, customer.Password);
+            var newCustomer = new Customer
+            {
+                fName = customer.fName,
+                lName = customer.lName,
+                NationalId = customer.NationalId,
+                FatherName = customer.FatherName,
+                PostalCode = customer.PostalCode,
+                PostAddress = customer.PostAddress,
+                SIMNumber = customer.SIMNumber,
+                Birth = customer.Birth,
+                Password = customer.Password
+            };
             _context.customers.Add(newCustomer);
             await _context.SaveChangesAsync();
 
@@ -38,15 +49,15 @@ namespace GreenBank.Controllers
             {
                 return Unauthorized("نام کاربری یا کلمه عبور اشتباه است");
             }
-            var token = TokenGenerator(customer.NationalId);
+            var token = TokenGenerator(user.CustomerId);
             return Ok(new { token });
         }
 
-        private string TokenGenerator(string username)
+        private string TokenGenerator(int Id)
         {
             var clians = new[]
             {
-                new Claim(ClaimTypes.Name,username)
+                new Claim(ClaimTypes.NameIdentifier,Id.ToString())
             };
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("Aaqwertyuiop[]sdfghjkl;'zxcvbnm,"));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
