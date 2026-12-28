@@ -24,8 +24,9 @@ namespace GreenBank.Controllers
         {
             var accountList = _context.accounts
             .Where(x=>x.CustomerId==id)
-            .Select(x=> new AccountDTO
+            .Select(x=> new Account
             {
+                AccountId=x.AccountId,
                 CustomerId=x.CustomerId,
                 CardId=x.CardId,
                 Inventory=x.Inventory
@@ -53,6 +54,14 @@ namespace GreenBank.Controllers
             _context.accounts.Add(newAccount);
             await _context.SaveChangesAsync();
             return Ok(newAccount);
+        }
+        [HttpDelete("DeleteAccount")]
+        public async Task<IActionResult> DeleteAccount(int accountId)
+        {
+            var account = _context.accounts.FirstOrDefault(x=>x.CustomerId==id && x.AccountId==accountId);
+            _context.accounts.Remove(account);
+            await _context.SaveChangesAsync();
+            return Ok("Account Deleted");
         }
     }
 }

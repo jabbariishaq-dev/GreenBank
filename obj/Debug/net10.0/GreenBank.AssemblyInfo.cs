@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GreenBank")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26f958bda0dc65de4ad6157cdbbedbadc35376e8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+655d3b60249880cef686f20873f6cc3e33478550")]
 [assembly: System.Reflection.AssemblyProductAttribute("GreenBank")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GreenBank")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
