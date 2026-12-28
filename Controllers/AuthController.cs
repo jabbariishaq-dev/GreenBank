@@ -38,15 +38,15 @@ namespace GreenBank.Controllers
             {
                 return Unauthorized("نام کاربری یا کلمه عبور اشتباه است");
             }
-            var token = TokenGenerator(customer.NationalId);
+            var token = TokenGenerator(user.CustomerId);
             return Ok(new { token });
         }
 
-        private string TokenGenerator(string username)
+        private string TokenGenerator(int Id)
         {
             var clians = new[]
             {
-                new Claim(ClaimTypes.Name,username)
+                new Claim(ClaimTypes.NameIdentifier,Id.ToString())
             };
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("Aaqwertyuiop[]sdfghjkl;'zxcvbnm,"));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
