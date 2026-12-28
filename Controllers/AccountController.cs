@@ -1,11 +1,38 @@
+using GreenBank.DTO;
+using GreenBank.Extenstions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace GreenBank.Controllers
 {
     [Route("[controller]")]
     [ApiController]
+    [Authorize]
     public class AccountController : ControllerBase
     {
+        private readonly AppDbContext _context;
+        private int id =>User.GetUserId();
+
+        public AccountController(AppDbContext context)
+        {
+            _context=context;
+        }
+
+        [HttpGet("GetAllAccounts")]
+        public ActionResult GetAllAccounts()
+        {
+            var accountList = _context.accounts
+            .Where(x=>x.CustomerId==id)
+            .Select(x=> new AccountDTO
+            {
+                CustomerId=x.CustomerId,
+                CardId=x.CardId,
+                Inventory=x.Inventory
+            })
+            .ToList();
+            return Ok(accountList);
+        }
     }
 }
