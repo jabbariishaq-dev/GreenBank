@@ -13,6 +13,7 @@ public class Account
     public long Inventory { get; set; }
     public string CardId { get; set; }
     public DateTime CreatedAt => DateTime.UtcNow;
+    public Customer Customer { get; set; }
     public Account(int customerId, long inventory, string cardId)
     {
         customerId = CustomerId;

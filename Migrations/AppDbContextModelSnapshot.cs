@@ -22,6 +22,31 @@ namespace GreenBank.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("GreenBank.Models.Account", b =>
+                {
+                    b.Property<int>("AccountId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountId"));
+
+                    b.Property<string>("CardId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("Inventory")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("AccountId");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("Account_TBL");
+                });
+
             modelBuilder.Entity("GreenBank.Models.Customer", b =>
                 {
                     b.Property<int>("CustomerId")
@@ -72,6 +97,22 @@ namespace GreenBank.Migrations
                     b.HasKey("CustomerId");
 
                     b.ToTable("Customer_TBL");
+                });
+
+            modelBuilder.Entity("GreenBank.Models.Account", b =>
+                {
+                    b.HasOne("GreenBank.Models.Customer", "Customer")
+                        .WithMany("Accounts")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("GreenBank.Models.Customer", b =>
+                {
+                    b.Navigation("Accounts");
                 });
 #pragma warning restore 612, 618
         }

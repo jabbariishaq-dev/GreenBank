@@ -23,7 +23,18 @@ namespace GreenBank.Controllers
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
-            var newCustomer = new Customer(customer.fName, customer.lName, customer.NationalId, customer.FatherName, customer.PostalCode, customer.PostAddress, customer.SIMNumber, customer.Birth, customer.Password);
+            var newCustomer = new Customer
+            {
+                fName = customer.fName,
+                lName = customer.lName,
+                NationalId = customer.NationalId,
+                FatherName = customer.FatherName,
+                PostalCode = customer.PostalCode,
+                PostAddress = customer.PostAddress,
+                SIMNumber = customer.SIMNumber,
+                Birth = customer.Birth,
+                Password = customer.Password
+            };
             _context.customers.Add(newCustomer);
             await _context.SaveChangesAsync();
 
